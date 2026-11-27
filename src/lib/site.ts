@@ -34,7 +34,7 @@ export const site = {
   tagline: 'Media Production, Social Media Management',
   phone: '+36 70 364 1290',
   phoneHref: 'tel:+36703641290',
-  email: 'info@finesseproduction.hu',
+  email: 'info@finesseproduction.eu',
   /**
    * Where the contact form posts to. A static site has no server, so leave this
    * empty to open the visitor's mail app with the message pre-filled, or paste a

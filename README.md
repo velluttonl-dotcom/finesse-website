@@ -1,6 +1,6 @@
 # Finesse Media Production website
 
-Static [Astro](https://astro.build) rebuild of the old finesseproduction.hu WordPress/Elementor site.
+Static [Astro](https://astro.build) rebuild of the old WordPress/Elementor site.
 No WordPress, PHP or database: the pages are plain Astro files and the build output is static HTML.
 
 ## Run it
