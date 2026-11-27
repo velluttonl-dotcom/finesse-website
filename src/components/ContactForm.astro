@@ -72,6 +72,10 @@ const AUTOCOMPLETE: Record<string, string> = { name: 'given-name', last_name: 'f
         const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
         button.disabled = true;
         status.textContent = 'Sending...';
+        // The mail service can take the better part of a minute; say so rather than look stuck.
+        const slow = window.setTimeout(() => {
+          status.textContent = 'Still sending. This can take up to a minute, please keep this page open.';
+        }, 6000);
         try {
           const response = await fetch(endpoint, {
             method: 'POST',
@@ -87,6 +91,7 @@ const AUTOCOMPLETE: Record<string, string> = { name: 'given-name', last_name: 'f
           console.warn('Contact form was not delivered:', error);
           status.textContent = `Sorry, the message could not be sent. Please email us at ${email}.`;
         } finally {
+          window.clearTimeout(slow);
           button.disabled = false;
         }
         return;
