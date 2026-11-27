@@ -5,7 +5,7 @@ import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
 import Carousel from '../components/Carousel.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { bg, rich } from '../lib/site';
+import { bg, rich, site } from '../lib/site';
 
 const bg1 = await bg("2021/04/image_film.jpg", 1920);
 ---
@@ -98,7 +98,7 @@ const bg1 = await bg("2021/04/image_film.jpg", 1920);
                     <div class="rt" set:html={rich("<p>Call us on</p>")} />
                   </div></div>
                   <div class="w w-heading e-8bb8465"><div class="wc">
-                    <h5 class="hd">+36 70 364 1290</h5>
+                    <h5 class="hd">{site.phones.map((phone) => <a href={phone.href} style="display:block">{phone.text}</a>)}</h5>
                   </div></div>
                 </div>
               </div>
@@ -112,7 +112,7 @@ const bg1 = await bg("2021/04/image_film.jpg", 1920);
                     <div class="rt" set:html={rich("<p>Email us at</p>")} />
                   </div></div>
                   <div class="w w-heading e-d726288"><div class="wc">
-                    <h5 class="hd">info@finesseproduction.eu</h5>
+                    <h5 class="hd"><a href={`mailto:${site.email}`}>{site.email}</a></h5>
                   </div></div>
                 </div>
               </div>

@@ -19,7 +19,8 @@ npm run build    # writes the static site to dist/
 | `src/layouts/Layout.astro` | `<head>`, header, footer |
 | `src/layouts/global.css` | Base styles and the section / column / widget layout classes the pages use |
 | `src/components/` | Header and menu, gallery with lightbox, carousel, testimonials, contact form, icons, images |
-| `src/lib/site.ts` | Phone, email, social links, menu items, contact form endpoint |
+| `src/lib/site.ts` | Phone numbers, email, social links, menu items, contact form endpoint |
+| `src/data/portfolio.ts` | The photo portfolio: which photos are shown and which category each is in |
 | `src/assets/uploads/` | Original images (optimised to WebP at build time) |
 | `public/video/` | Hero video |
 
@@ -28,9 +29,19 @@ Pages: `/`, `/photography/`, `/video-production/`, `/social-media-management/`, 
 
 ## Contact form
 
-A static site has no server to send email. By default the form opens the visitor's mail app with
-the message filled in, addressed to `site.email`. To receive submissions directly, create a form
-endpoint (Formspree, Web3Forms, Basin, ...) and paste its URL into `formEndpoint` in `src/lib/site.ts`.
+A static site has no server to send email, so the form posts each message to
+[FormSubmit](https://formsubmit.co), which forwards it to the address at the end of `formEndpoint`
+in `src/lib/site.ts`. The first message sent from a new site makes FormSubmit email that address
+an "activate" link; nothing is delivered until it is clicked.
+
+To use another service (Formspree, Web3Forms, Basin, ...) paste its endpoint into `formEndpoint`.
+With `formEndpoint` empty the form opens the visitor's mail app with the message filled in instead.
+
+## Photo portfolio
+
+`src/data/portfolio.ts` lists the photos of the Photography and Our Work galleries by category.
+Move a line to change a photo's category, delete it to remove the photo. The galleries show 24
+photos at a time with a "Show more" button.
 
 ## Deploying to GitHub Pages
 

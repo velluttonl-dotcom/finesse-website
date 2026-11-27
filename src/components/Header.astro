@@ -46,7 +46,7 @@ const logo = asset('2021/06/pink2-logo-1.svg');
     <div class="menu-aside">
       <img class="menu-logo" src={logo.src} alt="" width={logo.width} height={logo.height} />
       <p class="label">Phone</p>
-      <p class="value"><a href={site.phoneHref}>{site.phone}</a></p>
+      <p class="value phones">{site.phones.map((phone) => <a href={phone.href}>{phone.text}</a>)}</p>
       <p class="label">Email</p>
       <p class="value"><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <ul class="social">
@@ -310,6 +310,14 @@ const logo = asset('2021/06/pink2-logo-1.svg');
 
   .value a {
     color: #fff;
+  }
+
+  .phones a {
+    display: block;
+  }
+
+  .phones a + a {
+    margin-top: 8px;
   }
 
   .value a:hover {

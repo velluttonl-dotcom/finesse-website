@@ -48,24 +48,50 @@ const AUTOCOMPLETE: Record<string, string> = { name: 'given-name', last_name: 'f
       const { endpoint, email } = form.dataset;
       const inputs = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-label]')];
 
-      if (endpoint) {
-        status.textContent = 'Sending...';
-        try {
-          const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-          if (!response.ok) throw new Error(String(response.status));
-          form.reset();
-          status.textContent = 'The form was sent successfully.';
-        } catch {
-          status.textContent = `Something went wrong. Please email us at ${email}.`;
-        }
-        return;
-      }
-
       const sender = inputs
         .filter((input) => /name/i.test(input.name))
         .map((input) => input.value.trim())
         .filter(Boolean)
         .join(' ');
+
+      if (endpoint) {
+        // A filled-in trap field means a bot: say thanks, send nothing.
+        if (form.querySelector<HTMLInputElement>('.hp')?.value) {
+          form.reset();
+          status.textContent = 'Thank you. Your message has been sent.';
+          return;
+        }
+        // One entry per field, labelled as on the form. The address goes under `email`
+        // so that replying to the notification answers the visitor.
+        const message: Record<string, string> = {};
+        for (const input of inputs) message[input.type === 'email' ? 'email' : input.dataset.label!] = input.value.trim();
+        message._subject = `Website enquiry${sender ? ` from ${sender}` : ''}`;
+        message._template = 'table';
+        message._captcha = 'false';
+
+        const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+        button.disabled = true;
+        status.textContent = 'Sending...';
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(message),
+          });
+          const result = await response.json().catch(() => ({}));
+          // The service answers 200 with success "false" while the form awaits activation.
+          if (!response.ok || String(result.success) === 'false') throw new Error(result.message || String(response.status));
+          form.reset();
+          status.textContent = 'Thank you. Your message has been sent.';
+        } catch (error) {
+          console.warn('Contact form was not delivered:', error);
+          status.textContent = `Sorry, the message could not be sent. Please email us at ${email}.`;
+        } finally {
+          button.disabled = false;
+        }
+        return;
+      }
+
       const body = inputs.map((input) => `${input.dataset.label}: ${input.value.trim()}`).join('\n');
       const subject = `Website enquiry${sender ? ` from ${sender}` : ''}`;
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

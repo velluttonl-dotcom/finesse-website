@@ -25,8 +25,10 @@ interface Props {
   height?: string;
   masonry?: boolean;
   overlay?: string;
+  /** Show this many items at first, with a "Show more" button for the rest. 0 shows everything. */
+  pageSize?: number;
 }
-const { items, cats = [], cols = 3, colsT = 2, colsM = 1, gap = '10px', ratio, height, masonry = false, overlay = '#201c25' } = Astro.props;
+const { items, cats = [], cols = 3, colsT = 2, colsM = 1, gap = '10px', ratio, height, masonry = false, overlay = '#201c25', pageSize = 0 } = Astro.props;
 
 const data = await Promise.all(
   items.map(async (item) => ({ ...item, full: item.href || item.video ? undefined : await bg(item.img, 2000) })),
@@ -36,7 +38,7 @@ const vars = [`--cols:${cols}`, `--cols-t:${colsT}`, `--cols-m:${colsM}`, `--gap
   .filter(Boolean)
   .join(';');
 ---
-<div class:list={['gallery', { masonry }]} data-gallery style={vars}>
+<div class:list={['gallery', { masonry }]} data-gallery data-page={pageSize > 0 ? pageSize : undefined} style={vars}>
   {
     cats.length > 1 && (
       <div class="filters" role="group" aria-label="Filter by category">
@@ -47,10 +49,11 @@ const vars = [`--cols:${cols}`, `--cols-t:${colsT}`, `--cols-m:${colsM}`, `--gap
   }
   <div class="grid">
     {
-      data.map((item) => (
+      data.map((item, i) => (
         <a
           class="item"
           href={item.href ? u(item.href) : item.video ? `https://www.youtube.com/watch?v=${item.video}` : item.full}
+          data-late={pageSize > 0 && i >= pageSize ? '' : undefined}
           data-cat={item.cat}
           data-video={item.video}
           data-full={item.full}
@@ -68,6 +71,7 @@ const vars = [`--cols:${cols}`, `--cols-t:${colsT}`, `--cols-m:${colsM}`, `--gap
       ))
     }
   </div>
+  {pageSize > 0 && items.length > pageSize && <button type="button" class="more" hidden>Show more</button>}
 </div>
 
 <script>
@@ -125,6 +129,27 @@ const vars = [`--cols:${cols}`, `--cols-t:${colsT}`, `--cols-m:${colsM}`, `--gap
     box!.classList.toggle('single', list.length < 2);
   }
 
+  // Shows the items of the active category, up to the current page limit.
+  function apply(gallery: HTMLElement) {
+    const cat = gallery.dataset.active ?? '*';
+    const page = Number(gallery.dataset.page) || 0;
+    const limit = page ? Number(gallery.dataset.limit) || page : Infinity;
+    let matching = 0;
+    gallery.querySelectorAll<HTMLElement>('.item').forEach((item) => {
+      const match = cat === '*' || item.dataset.cat === cat;
+      if (match) matching += 1;
+      item.hidden = !match || matching > limit;
+    });
+    const more = gallery.querySelector<HTMLButtonElement>('.more');
+    if (more) {
+      more.hidden = matching <= limit;
+      more.textContent = `Show more (${Math.max(0, matching - limit)})`;
+    }
+    gallery.classList.add('ready');
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-gallery][data-page]').forEach(apply);
+
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
 
@@ -135,9 +160,18 @@ const vars = [`--cols:${cols}`, `--cols-t:${colsT}`, `--cols-m:${colsM}`, `--gap
         button.classList.toggle('on', button === filter);
         button.setAttribute('aria-pressed', String(button === filter));
       });
-      gallery.querySelectorAll<HTMLElement>('.item').forEach((item) => {
-        item.hidden = filter.dataset.cat !== '*' && item.dataset.cat !== filter.dataset.cat;
-      });
+      gallery.dataset.active = filter.dataset.cat;
+      delete gallery.dataset.limit;
+      apply(gallery);
+      return;
+    }
+
+    const more = target.closest<HTMLButtonElement>('[data-gallery] .more');
+    if (more) {
+      const gallery = more.closest<HTMLElement>('[data-gallery]')!;
+      const page = Number(gallery.dataset.page) || 0;
+      gallery.dataset.limit = String((Number(gallery.dataset.limit) || page) + page);
+      apply(gallery);
       return;
     }
 
@@ -203,6 +237,41 @@ const vars = [`--cols:${cols}`, `--cols-t:${colsT}`, `--cols-m:${colsM}`, `--gap
 
   .item[hidden] {
     display: none;
+  }
+
+  /* Before the script has run, keep to the first page so a long gallery doesn't flash in full. */
+  :global(.js) .gallery:not(.ready) .item[data-late] {
+    display: none;
+  }
+
+  .more {
+    display: block;
+    min-height: 48px;
+    margin: 32px auto 0;
+    padding: 14px 32px;
+    border: 1px solid var(--coral);
+    background: none;
+    color: var(--coral);
+    font: 500 15px/1 var(--font);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .more[hidden] {
+    display: none;
+  }
+
+  .more:focus-visible {
+    background: var(--coral);
+    color: #fff;
+  }
+
+  @media (hover: hover) {
+    .more:hover {
+      background: var(--coral);
+      color: #fff;
+    }
   }
 
   .masonry .item {

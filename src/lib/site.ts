@@ -34,13 +34,21 @@ export const site = {
   tagline: 'Media Production, Social Media Management',
   phone: '+36 70 364 1290',
   phoneHref: 'tel:+36703641290',
+  /** Every number shown in the menu, the contact block and on the Contact page. */
+  phones: [
+    { text: '+36 70 364 1290', href: 'tel:+36703641290' },
+    { text: '+31 6 27155586', href: 'tel:+31627155586' },
+  ],
   email: 'info@finesseproduction.eu',
   /**
-   * Where the contact form posts to. A static site has no server, so leave this
-   * empty to open the visitor's mail app with the message pre-filled, or paste a
-   * form endpoint (Formspree, Web3Forms, Basin...) to receive submissions directly.
+   * Where the contact form posts to. A static site has no server of its own, so the
+   * form sends each message to FormSubmit, which forwards it to the address at the end
+   * of this URL. FormSubmit emails that address a one-time "activate" link the first
+   * time a message is sent; nothing is delivered until that link is clicked.
+   * To use another service (Formspree, Web3Forms, Basin...) paste its endpoint here.
+   * Leave it empty to open the visitor's mail app with the message filled in instead.
    */
-  formEndpoint: '',
+  formEndpoint: 'https://formsubmit.co/ajax/info@finesseproduction.eu',
   social: [
     { label: 'YouTube', icon: 'fab fa-youtube', href: 'https://www.youtube.com/channel/UCTZ0-ZhG2HYqKDKFYP-XKpQ' },
     { label: 'Facebook', icon: 'fab fa-facebook-f', href: 'https://www.facebook.com/FinesseMediaProduction' },
