@@ -46,10 +46,20 @@ photos at a time with a "Show more" button.
 
 ## Deploying to GitHub Pages
 
-`.github/workflows/deploy.yml` builds and publishes the site on every push to `main`.
-In the repository go to **Settings → Pages → Source** and choose **GitHub Actions** (one time).
-The workflow passes the Pages URL and sub-path to the build, so it works both as
-`https://<user>.github.io/<repo>/` and on a custom domain.
+The site is served from the `gh-pages` branch. After committing and pushing changes to `main`,
+publish them with:
+
+```bash
+npm run deploy
+```
+
+That builds the site for `https://<owner>.github.io/<repo>/` and replaces the `gh-pages` branch
+with the result (`scripts/deploy.sh`). For a custom domain, set `SITE_URL` and `BASE_PATH=/` first.
+
+To publish automatically on every push instead, the GitHub sign-in needs permission to upload
+workflow files (`gh auth refresh -h github.com -s workflow`). Then move
+`scripts/github-pages-workflow.yml` to `.github/workflows/deploy.yml`, push, and set
+**Settings → Pages → Source** to **GitHub Actions**.
 
 Internal links and assets must go through `u()` / `<Img>` / `bg()` from `src/lib/site.ts` so they
 keep working under the `/<repo>/` sub-path.
