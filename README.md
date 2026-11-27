@@ -54,7 +54,11 @@ npm run deploy
 ```
 
 That builds the site for `https://<owner>.github.io/<repo>/` and replaces the `gh-pages` branch
-with the result (`scripts/deploy.sh`). For a custom domain, set `SITE_URL` and `BASE_PATH=/` first.
+with the result (`scripts/deploy.sh`).
+
+To serve the site on its own domain, point the domain's DNS at GitHub Pages first, then add a
+file named `CNAME` at the top of the project containing just the domain, commit it and run
+`npm run deploy` again: the site is then built for `https://<domain>/`.
 
 To publish automatically on every push instead, the GitHub sign-in needs permission to upload
 workflow files (`gh auth refresh -h github.com -s workflow`). Then move
