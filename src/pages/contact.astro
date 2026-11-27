@@ -1,0 +1,370 @@
+---
+// Converted from the original WordPress/Elementor page "Contact Us". Plain Astro from here on: edit freely.
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Carousel from '../components/Carousel.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { bg, rich } from '../lib/site';
+
+const bg1 = await bg("2021/04/image_film.jpg", 1920);
+---
+<Layout title="Contact Us" description="Get in touch with Finesse Media Production. Tell us about your project and we will get back to you.">
+  <section class="sec e-3ce418f0 boxed gap-no">
+    <div class="sec-in">
+      <div class="col e-3fc85123">
+        <div class="col-wrap">
+          <section class="sec e-3fa39380 boxed gap-no inner">
+            <div class="sec-in">
+              <div class="col e-33d34019">
+                <div class="col-wrap">
+                  <div class="w w-heading e-38ea9de"><div class="wc">
+                    <h1 class="hd">Contact</h1>
+                  </div></div>
+                  <div class="w w-divider e-5af9a288 hide-d hide-t"><div class="wc">
+                    <div class="dv"><span></span></div>
+                  </div></div>
+                </div>
+              </div>
+              <div class="col e-6ac1effc">
+                <div class="col-wrap">
+                  <div class="w w-text-editor e-13556e6e"><div class="wc">
+                    <div class="rt" set:html={rich("<p>Home</p>")} />
+                  </div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="w w-divider e-34afb169 hide-m"><div class="wc">
+            <div class="dv"><span></span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec e-45212d0a boxed gap-no">
+    <div class="sec-in">
+      <div class="col e-504c759b">
+        <div class="col-wrap">
+          <div class="w w-divider e-59487792" data-anim="fadeIn"><div class="wc">
+            <div class="dv"><span></span></div>
+          </div></div>
+          <div class="w w-menu-anchor e-d5aae6d"><div class="wc">
+            <span class="anchor" id="Email2"></span>
+          </div></div>
+          <div class="w w-heading e-1895c373" data-anim="fadeInUp"><div class="wc">
+            <h1 class="hd">Let's work together. Reaching us is easy: just fill in the form.</h1>
+          </div></div>
+          <div class="w w-form e-f611506"><div class="wc">
+            <ContactForm fields={[{"label": "Name", "type": "text", "required": true, "width": 50}, {"label": "Last Name", "type": "text", "required": true, "width": 50}, {"label": "Email", "type": "email", "required": true, "width": 50}, {"label": "Phone Number", "type": "tel", "required": false, "width": 50}, {"label": "Message", "type": "textarea", "required": false, "width": 100}]} button="Submit" labelColor="inherit" />
+          </div></div>
+        </div>
+      </div>
+      <div class="col e-2fd219e3">
+        <div class="col-wrap">
+          <div class="w w-spacer e-42379c1"><div class="wc">
+            <div class="sp"></div>
+          </div></div>
+          <div class="w w-heading e-3a5c31b0" data-anim="fadeInUp" style="--ad:600ms"><div class="wc">
+            <h5 class="hd">To help us understand your project, please cover these points</h5>
+          </div></div>
+          <div class="w w-icon-list e-94e1ca4" data-anim="fadeInUp" style="--ad:600ms"><div class="wc">
+            <ul class="il">
+              <li><span class="il-i"><Icon name="fas fa-check-circle" /></span><span class="il-t">Your vision</span></li>
+              <li><span class="il-i"><Icon name="fas fa-check-circle" /></span><span class="il-t">A summary of your needs</span></li>
+              <li><span class="il-i"><Icon name="fas fa-check-circle" /></span><span class="il-t">Any specific requirements</span></li>
+            </ul>
+          </div></div>
+          <div class="w w-spacer e-4a66dc9"><div class="wc">
+            <div class="sp"></div>
+          </div></div>
+          <div class="w w-divider e-15dbd9b"><div class="wc">
+            <div class="dv"><span></span></div>
+          </div></div>
+          <div class="w w-spacer e-7ce40ed"><div class="wc">
+            <div class="sp"></div>
+          </div></div>
+          <div class="w w-icon e-796a36b"><div class="wc">
+            <span class="ic"><Img src="2021/06/pink2-logo-1.svg" alt="Finesse Media Production logo" /></span>
+          </div></div>
+          <section class="sec e-f5f9085 boxed gap-no inner">
+            <div class="sec-in">
+              <div class="col e-4e0674a">
+                <div class="col-wrap">
+                  <div class="w w-spacer e-74ade51"><div class="wc">
+                    <div class="sp"></div>
+                  </div></div>
+                  <div class="w w-text-editor e-ef9216a"><div class="wc">
+                    <div class="rt" set:html={rich("<p>Call us on</p>")} />
+                  </div></div>
+                  <div class="w w-heading e-8bb8465"><div class="wc">
+                    <h5 class="hd">+36 70 364 1290</h5>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="sec e-a486ad0 boxed gap-no inner">
+            <div class="sec-in">
+              <div class="col e-7ad2726">
+                <div class="col-wrap">
+                  <div class="w w-text-editor e-ef48406"><div class="wc">
+                    <div class="rt" set:html={rich("<p>Email us at</p>")} />
+                  </div></div>
+                  <div class="w w-heading e-d726288"><div class="wc">
+                    <h5 class="hd">info@finesseproduction.hu</h5>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec e-cf4a0b4 boxed">
+    <div class="sec-in">
+      <div class="col e-6e26982">
+        <div class="col-wrap">
+          <div class="w w-spacer e-694608b"><div class="wc">
+            <div class="sp"></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec e-ded8bbf boxed">
+    <div class="sec-in">
+      <div class="col e-3f004e1">
+        <div class="col-wrap">
+          <div class="w w-heading e-cee9885"><div class="wc">
+            <h2 class="hd">OUR CLIENTS</h2>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec e-b87d071 boxed">
+    <div class="sec-in">
+      <div class="col e-428b619">
+        <div class="col-wrap">
+          <section class="sec e-9a0e56c boxed gap-no inner">
+            <div class="sec-in">
+              <div class="col e-96a3349">
+                <div class="col-wrap">
+                  <div class="w w-image-carousel e-c5ee6b9" data-anim="fadeInUp"><div class="wc">
+                    <Carousel items={[{"img": "2022/01/Diageo-Logo.png"}, {"img": "2021/06/podiart_logo_CMYK_hu-1.png"}, {"img": "2021/06/arteries-logo.png"}, {"img": "2021/06/BudafokOne-logo.png"}, {"img": "2021/06/VEKTOR_LOGO_member_cmyk_2.png"}, {"img": "2021/06/next-premium-club-logo-6.png"}, {"img": "2022/02/logoillz.png"}, {"img": "2022/02/bride.png"}, {"img": "2022/02/upscale.png"}]} perView={6} perViewT={4} perViewM={2} gap="55px" autoplay={2000} />
+                  </div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec e-8f58d46 boxed">
+    <div class="sec-in">
+      <div class="col e-00a6d57">
+        <div class="col-wrap">
+          <div class="w w-spacer e-23f7344"><div class="wc">
+            <div class="sp"></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec e-7695386f boxed gap-no" style={`background-image:url(${bg1})`}>
+    <div class="sec-ov"></div>
+    <div class="sec-in">
+      <div class="col e-25f07da9">
+        <div class="col-wrap">
+          <div class="w w-heading e-10bcf3a3"><div class="wc">
+            <h1 class="hd">We help boost your digital communication.</h1>
+          </div></div>
+          <div class="w w-text-editor e-3366590c"><div class="wc">
+            <div class="rt" set:html={rich("<p>Our clients' success and satisfaction are our top priority.</p>")} />
+          </div></div>
+          <div class="w w-button e-7b1395dc"><div class="wc">
+            <a class="btn btn-sm" href="#Email2"><span>Drop us an email</span></a>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+.e-3ce418f0{margin-top:0px;margin-bottom:0px;padding:200px 0 150px 0}
+.e-3ce418f0{background-color:#201C25}
+.e-3fc85123{width:100%}
+.e-3fc85123 > .col-wrap{margin:0 0 0 0;padding:0 0 0 0;--ws:0px}
+.e-3fa39380{margin-top:0px;margin-bottom:0px;padding:0 0 0 0}
+.e-3fa39380{z-index:1}
+.e-3fa39380 > .sec-in > .col > .col-wrap{align-content:center;align-items:center}
+.e-33d34019{width:50%}
+.e-33d34019 > .col-wrap{--ws:0px}
+.e-38ea9de .hd{color:#FFFFFF}
+.e-38ea9de > .wc{margin:0 0 0 0;padding:0 30px 0 0}
+.e-38ea9de{width:auto;max-width:100%}
+.e-38ea9de{z-index:1}
+.e-38ea9de > .wc{background-color:#201C25}
+.e-5af9a288 .dv span{border-top-color:rgba(255, 255, 255, 0.2)}
+.e-5af9a288 .dv{padding:20px 0}
+.e-5af9a288 > .wc{margin:-48px 0 0 0}
+.e-5af9a288{z-index:0}
+.e-6ac1effc{width:50%}
+.e-6ac1effc > .col-wrap{--ws:0px;justify-content:flex-end}
+.e-13556e6e .rt{color:rgba(255, 255, 255, 0.5)}
+.e-13556e6e{text-align:right}
+.e-13556e6e > .wc{margin:0 0 -5px 0;padding:0 0 0 30px}
+.e-13556e6e{width:auto;max-width:100%}
+.e-13556e6e > .wc{background-color:#201C25}
+.e-34afb169 .dv span{border-top-color:rgba(255, 255, 255, 0.2)}
+.e-34afb169 .dv{padding:20px 0}
+.e-34afb169 > .wc{margin:-48px 0 0 0}
+.e-34afb169{z-index:0}
+.e-45212d0a{margin-top:0px;margin-bottom:0px;padding:0 0 0 0}
+.e-504c759b{width:50%}
+.e-504c759b > .col-wrap{margin:0 0 0 0;padding:150px 0 0 0;--ws:0px}
+.e-59487792 .dv span{border-top-color:#FF4255;border-top-width:5px}
+.e-59487792 .dv span{width:100px}
+.e-59487792 .dv{padding:25px 0}
+.e-59487792 > .wc{margin:0 0 0 -140px}
+.e-1895c373 > .wc{margin:0 120px 60px 0}
+.e-2fd219e3{width:50%}
+.e-2fd219e3 > .col-wrap{margin:0 0 0 60px;padding:0 0 0 0;--ws:0px}
+.e-42379c1 .sp{height:233px}
+.e-3a5c31b0 .hd{text-transform:uppercase;line-height:30px}
+.e-3a5c31b0{text-align:left}
+.e-3a5c31b0 > .wc{margin:0 0 40px 0;padding:0 0 0 0}
+.e-94e1ca4 .il{gap:10px}
+.e-94e1ca4 .il-i{font-size:16px}
+.e-94e1ca4 .il-t{font-size:16px;line-height:30px}
+.e-94e1ca4 .il li{justify-content:flex-start;text-align:left}
+.e-94e1ca4 .il-i{color:#FF4255}
+.e-94e1ca4 .il-t{color:#6F717A;padding-left:10px}
+.e-94e1ca4 > .wc{padding:0 0 0 0}
+.e-4a66dc9 .sp{height:10px}
+.e-15dbd9b .dv span{border-top-color:#76747499}
+.e-15dbd9b .dv span{width:27%}
+.e-15dbd9b .dv{padding:50px 0}
+.e-15dbd9b > .wc{margin:-7% 0 -7% 0}
+.e-7ce40ed .sp{height:22px}
+.e-796a36b .ic{font-size:149px;width:149px}
+.e-796a36b > .wc{text-align:left}
+.e-796a36b > .wc{margin:0 14px 0 0}
+.e-796a36b{width:auto;max-width:100%}
+.e-f5f9085{margin-top:0px;margin-bottom:40px;padding:0 120px 0 0}
+.e-4e0674a{width:100%}
+.e-4e0674a > .col-wrap{--ws:0px}
+.e-74ade51 .sp{height:35px}
+.e-ef9216a .rt{color:#434343F5;font-family:"Montserrat Variable",sans-serif;font-weight:400}
+.e-ef9216a > .wc{margin:0 0 10px 0}
+.e-8bb8465 .hd{color:#363636;font-family:"Montserrat Variable",sans-serif;font-weight:400;text-transform:uppercase;line-height:30px}
+.e-8bb8465{text-align:left}
+.e-8bb8465 > .wc{margin:0 0 0 0}
+.e-a486ad0{margin-top:0px;margin-bottom:40px;padding:0 120px 0 0}
+.e-7ad2726{width:100%}
+.e-7ad2726 > .col-wrap{--ws:0px}
+.e-ef48406 .rt{color:#434343F5;font-family:"Montserrat Variable",sans-serif;font-weight:400}
+.e-ef48406 > .wc{margin:0 0 10px 0}
+.e-d726288 .hd{color:#363636;font-family:"Montserrat Variable",sans-serif;font-weight:400;line-height:30px}
+.e-d726288{text-align:left}
+.e-d726288 > .wc{margin:0 0 0 0}
+.e-6e26982{width:100%}
+.e-ded8bbf{margin-top:0px;margin-bottom:0px;padding:0 0 0 0}
+.e-ded8bbf > .sec-in{max-width:1200px}
+.e-3f004e1{width:100%}
+.e-3f004e1 > .col-wrap{margin:4% 4% 4% 4%;padding:0 0 0 0}
+.e-cee9885 .hd{color:#FF4255;font-family:"Montserrat Variable",sans-serif;font-weight:600}
+.e-cee9885{text-align:center}
+.e-cee9885 > .wc{margin:0 0 1% 0}
+.e-428b619{width:100%}
+.e-428b619 > .col-wrap{margin:0 0 0 0;padding:0 0 0 0}
+.e-9a0e56c{margin-top:0px;margin-bottom:0px;padding:0 0 0 0}
+.e-96a3349{width:100%}
+.e-96a3349 > .col-wrap{margin:0 0 0 0;padding:0 7px 0 23px}
+.e-c5ee6b9 > .wc{margin:0 20px 0 20px;padding:0 0 0 0}
+.e-00a6d57{width:100%}
+.e-7695386f{margin-top:0px;margin-bottom:0px;padding:150px 0 150px 0}
+.e-7695386f > .sec-in{min-height:50vh}
+.e-7695386f{background-position:initial;background-repeat:no-repeat;background-size:cover}
+.e-7695386f > .sec-ov{background-color:#201C25;opacity:0.6}
+.e-25f07da9{width:100%}
+.e-25f07da9 > .col-wrap{margin:0 0 0 0;padding:0 0 0 0;--ws:0px}
+.e-10bcf3a3 .hd{color:#FFFFFF}
+.e-10bcf3a3{text-align:center}
+.e-10bcf3a3 > .wc{margin:0 0 30px 0}
+.e-3366590c .rt{color:#FFFFFF;font-weight:300;font-size:30px;line-height:50px}
+.e-3366590c{text-align:center}
+.e-3366590c > .wc{margin:0 0 40px 0}
+.e-7b1395dc .btn{color:#FFFFFF;background-color:#FF4255;gap:0px}
+.e-7b1395dc .btn:hover{color:#FFFFFF;background-color:#201C25;background-image:none}
+.e-7b1395dc > .wc{text-align:center}
+.e-7b1395dc > .wc{margin:0 0 0 0}
+@media (max-width:1024px){
+.e-3ce418f0{padding:100px 40px 40px 40px}
+.sec .sec-in > .e-3fc85123{width:100%}
+.sec .col.e-3fc85123 > .col-wrap{margin:10% 0 7% 0;padding:0 0 0 0;--ws:0px}
+.e-3fa39380{margin-top:0%;margin-bottom:0%}
+.sec .sec-in > .e-33d34019{width:50%}
+.sec .col.e-33d34019 > .col-wrap{--ws:0px}
+.sec .sec-in > .e-6ac1effc{width:50%}
+.sec .col.e-6ac1effc > .col-wrap{--ws:0px}
+.e-45212d0a{padding:0 0 0 0}
+.sec .sec-in > .e-504c759b{width:100%}
+.sec .col.e-504c759b > .col-wrap{margin:0 0 0 0;padding:40px 40px 40px 40px;--ws:0px}
+.e-59487792 > .wc{margin:0 0 0 0}
+.sec .sec-in > .e-2fd219e3{width:100%}
+.sec .col.e-2fd219e3 > .col-wrap{margin:0 0 0 0;padding:0 40px 40px 40px;--ws:0px}
+.e-4a66dc9 .sp{height:13px}
+.e-796a36b > .wc{margin:0 0 0 0}
+.e-f5f9085{margin-top:0%;margin-bottom:5%}
+.sec .col.e-4e0674a > .col-wrap{--ws:0px}
+.sec .col.e-7ad2726 > .col-wrap{--ws:0px}
+.sec .col.e-96a3349 > .col-wrap{margin:0 0 0 0;padding:0 1em 0 1em}
+.e-c5ee6b9 > .wc{margin:0 0 0 0;padding:0 0 0 0}
+.e-7695386f > .sec-in{min-height:207px}
+.sec .col.e-25f07da9 > .col-wrap{margin:0 0 0 0;padding:0 0 0 0;--ws:0px}
+.e-3366590c .rt{font-size:26px;line-height:40px}
+.e-7b1395dc > .wc{text-align:center}
+}
+@media (max-width:767px){
+.e-3ce418f0{padding:150px 40px 040px 40px}
+.sec .col.e-3fc85123 > .col-wrap{margin:0 0 0 0;padding:0 0 0 0;--ws:0px;justify-content:center}
+.sec .sec-in > .e-33d34019{width:100%}
+.sec .col.e-33d34019 > .col-wrap{margin:0 0 0 0;padding:0 0 0 0;--ws:0px}
+.e-38ea9de .hd{font-size:35px}
+.e-38ea9de{text-align:center}
+.e-38ea9de > .wc{margin:0 0 0 0;padding:0 0 0 0}
+.e-38ea9de{width:100%;max-width:100%}
+.e-5af9a288 .dv{padding:28px 0}
+.sec .col.e-6ac1effc > .col-wrap{margin:0 0 0 0;padding:0 0 0 0;--ws:0px;justify-content:center}
+.e-13556e6e{text-align:center}
+.e-13556e6e > .wc{margin:0 0 0 0;padding:0 0 0 0}
+.e-34afb169 .dv{padding:20px 0}
+.sec .col.e-504c759b > .col-wrap{margin:0 0 0 0;padding:30px 30px 30px 30px;--ws:0px}
+.e-1895c373 .hd{font-size:35px}
+.e-1895c373 > .wc{margin:0 0 20px 0}
+.sec .col.e-2fd219e3 > .col-wrap{margin:0 0 0 0;padding:0 30px 30px 30px;--ws:0px}
+.e-4a66dc9 .sp{height:19px}
+.e-15dbd9b .dv{padding:20px 0}
+.e-796a36b > .wc{margin:0 0 0 0}
+.e-f5f9085{margin-top:0%;margin-bottom:0%;padding:0 0 0 0}
+.sec .col.e-4e0674a > .col-wrap{margin:0 0 30px 0;--ws:0px}
+.e-a486ad0{padding:0 0 0 0}
+.sec .col.e-7ad2726 > .col-wrap{--ws:0px}
+.e-7695386f{padding:30px 30px 30px 30px}
+.sec .col.e-25f07da9 > .col-wrap{margin:0 0 0 0;padding:0 0 0 0;--ws:0px}
+.e-10bcf3a3 .hd{font-size:35px}
+.e-10bcf3a3{text-align:center}
+.e-10bcf3a3 > .wc{margin:0 0 20px 0}
+.e-3366590c .rt{font-size:22px;line-height:32px}
+.e-3366590c{text-align:center}
+.e-7b1395dc > .wc{text-align:justify}
+}
+@media (max-width:767px){
+.e-7b1395dc > .wc{text-align:center}
+}
+</style>

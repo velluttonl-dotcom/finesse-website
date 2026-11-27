@@ -1,0 +1,30 @@
+---
+// Renders a Font Awesome icon as inline SVG at build time (no icon font, no client JS).
+// `name` uses the classic class syntax the original site used, e.g. "fas fa-arrow-right".
+import * as solid from '@fortawesome/free-solid-svg-icons';
+import * as brands from '@fortawesome/free-brands-svg-icons';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: cls } = Astro.props;
+
+const ALIASES: Record<string, string> = { faCheckCircle: 'faCircleCheck', faPlayCircle: 'faCirclePlay' };
+const [prefix, raw = ''] = name.trim().split(/\s+/);
+const key =
+  'fa' +
+  raw
+    .replace(/^fa-/, '')
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('');
+const pack = (prefix === 'fab' ? brands : solid) as unknown as Record<string, { icon: [number, number, unknown, unknown, string | string[]] }>;
+const fallback = /play/i.test(name) ? 'faPlay' : 'faCircle';
+const def = pack[key] ?? pack[ALIASES[key]] ?? (solid as unknown as typeof pack)[fallback];
+const [width, height, , , data] = def.icon;
+const paths = Array.isArray(data) ? data : [data];
+---
+<svg class:list={['icon', cls]} viewBox={`0 0 ${width} ${height}`} fill="currentColor" aria-hidden="true" focusable="false">
+  {paths.map((d) => <path d={d} />)}
+</svg>

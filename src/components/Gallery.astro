@@ -1,0 +1,363 @@
+---
+// Image/video grid with optional category filter and a lightbox.
+// Items with `href` are plain links, items with `video` play a YouTube video in the
+// lightbox, everything else opens the full-size image.
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { bg, u } from '../lib/site';
+
+interface Item {
+  img: string;
+  title?: string;
+  desc?: string;
+  cat?: string;
+  href?: string;
+  video?: string;
+}
+interface Props {
+  items: Item[];
+  cats?: string[];
+  cols?: number;
+  colsT?: number;
+  colsM?: number;
+  gap?: string;
+  ratio?: string;
+  height?: string;
+  masonry?: boolean;
+  overlay?: string;
+}
+const { items, cats = [], cols = 3, colsT = 2, colsM = 1, gap = '10px', ratio, height, masonry = false, overlay = '#201c25' } = Astro.props;
+
+const data = await Promise.all(
+  items.map(async (item) => ({ ...item, full: item.href || item.video ? undefined : await bg(item.img, 2000) })),
+);
+const sizes = `(max-width: 767px) ${Math.round(100 / colsM)}vw, (max-width: 1024px) ${Math.round(100 / colsT)}vw, ${Math.round(100 / cols)}vw`;
+const vars = [`--cols:${cols}`, `--cols-t:${colsT}`, `--cols-m:${colsM}`, `--gap:${gap}`, `--ov:${overlay}`, ratio && `--ratio:${ratio}`, height && `--h:${height}`]
+  .filter(Boolean)
+  .join(';');
+---
+<div class:list={['gallery', { masonry }]} data-gallery style={vars}>
+  {
+    cats.length > 1 && (
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" class="on" data-cat="*" aria-pressed="true">All</button>
+        {cats.map((cat) => <button type="button" data-cat={cat} aria-pressed="false">{cat}</button>)}
+      </div>
+    )
+  }
+  <div class="grid">
+    {
+      data.map((item) => (
+        <a
+          class="item"
+          href={item.href ? u(item.href) : item.video ? `https://www.youtube.com/watch?v=${item.video}` : item.full}
+          data-cat={item.cat}
+          data-video={item.video}
+          data-full={item.full}
+          aria-label={item.title ?? (item.video ? 'Play video' : 'View image')}
+        >
+          <Img src={item.img} alt={item.title ?? (item.cat ? `${item.cat} ${item.video ? 'video' : 'photography'} by Finesse Media Production` : '')} sizes={sizes} />
+          {item.video && <span class="play"><Icon name="fas fa-play" /></span>}
+          {(item.title || item.desc) && (
+            <span class="cap">
+              {item.title && <strong>{item.title}</strong>}
+              {item.desc && <span>{item.desc}</span>}
+            </span>
+          )}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  let box: HTMLDialogElement | undefined;
+  let stage: HTMLElement;
+  let list: HTMLAnchorElement[] = [];
+  let index = 0;
+
+  function ensureBox() {
+    if (box) return box;
+    box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.innerHTML =
+      '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
+      '<button type="button" class="lb-prev" aria-label="Previous">&#8249;</button>' +
+      '<div class="lb-stage"></div>' +
+      '<button type="button" class="lb-next" aria-label="Next">&#8250;</button>';
+    document.body.append(box);
+    stage = box.querySelector<HTMLElement>('.lb-stage')!;
+    // Empty the stage right away so a playing video stops; the `close` event covers Esc.
+    const closeBox = () => {
+      box!.close();
+      stage.replaceChildren();
+    };
+    box.querySelector('.lb-close')!.addEventListener('click', closeBox);
+    box.querySelector('.lb-prev')!.addEventListener('click', () => show(index - 1));
+    box.querySelector('.lb-next')!.addEventListener('click', () => show(index + 1));
+    box.addEventListener('click', (event) => {
+      if (event.target === box || event.target === stage) closeBox();
+    });
+    box.addEventListener('close', () => stage.replaceChildren());
+    box.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+    });
+    return box;
+  }
+
+  function show(next: number) {
+    index = (next + list.length) % list.length;
+    const item = list[index];
+    if (item.dataset.video) {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.dataset.video)}?autoplay=1&rel=0`;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.title = 'Video player';
+      stage.replaceChildren(frame);
+    } else {
+      const image = new Image();
+      image.src = item.dataset.full!;
+      image.alt = item.querySelector('img')?.alt ?? '';
+      stage.replaceChildren(image);
+    }
+    box!.classList.toggle('single', list.length < 2);
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+
+    const filter = target.closest<HTMLButtonElement>('[data-gallery] .filters button');
+    if (filter) {
+      const gallery = filter.closest<HTMLElement>('[data-gallery]')!;
+      gallery.querySelectorAll<HTMLButtonElement>('.filters button').forEach((button) => {
+        button.classList.toggle('on', button === filter);
+        button.setAttribute('aria-pressed', String(button === filter));
+      });
+      gallery.querySelectorAll<HTMLElement>('.item').forEach((item) => {
+        item.hidden = filter.dataset.cat !== '*' && item.dataset.cat !== filter.dataset.cat;
+      });
+      return;
+    }
+
+    const item = target.closest<HTMLAnchorElement>('[data-gallery] .item');
+    if (!item || (!item.dataset.full && !item.dataset.video)) return;
+    event.preventDefault();
+    const gallery = item.closest<HTMLElement>('[data-gallery]')!;
+    list = [...gallery.querySelectorAll<HTMLAnchorElement>('.item')].filter((el) => !el.hidden && (el.dataset.full || el.dataset.video));
+    ensureBox();
+    show(list.indexOf(item));
+    box!.showModal();
+  });
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .filters button {
+    padding: 10px 18px;
+    border: 1px solid rgba(32, 28, 37, 0.15);
+    background: none;
+    color: var(--night);
+    font: 500 14px/1 var(--font);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+
+  .filters button:hover,
+  .filters button.on {
+    border-color: var(--coral);
+    background: var(--coral);
+    color: #fff;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .masonry .grid {
+    display: block;
+    column-count: var(--cols);
+    column-gap: var(--gap);
+  }
+
+  .item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #ece8e1;
+    color: #fff;
+    aspect-ratio: var(--ratio, auto);
+    height: var(--h, auto);
+  }
+
+  .item[hidden] {
+    display: none;
+  }
+
+  .masonry .item {
+    height: auto;
+    margin-bottom: var(--gap);
+    break-inside: avoid;
+    aspect-ratio: auto;
+  }
+
+  .item :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+  }
+
+  .masonry .item :global(img) {
+    height: auto;
+  }
+
+  .item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ov);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .item:focus-visible::after {
+    opacity: 0.55;
+  }
+
+  /* Hover styling only where a real pointer can hover; on touch it would stick after a tap. */
+  @media (hover: hover) {
+    .item:hover::after {
+      opacity: 0.55;
+    }
+
+    .item:hover :global(img) {
+      transform: scale(1.04);
+    }
+  }
+
+  .play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgba(20, 17, 24, 0.45);
+    font-size: 20px;
+    transform: translate(-50%, -50%);
+  }
+
+  .cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 50px 30px 30px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+    line-height: 1.2;
+  }
+
+  .cap strong {
+    font-family: 'Varela', var(--font);
+    font-size: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(var(--cols-t), minmax(0, 1fr)); }
+    .masonry .grid { column-count: var(--cols-t); }
+  }
+
+  @media (max-width: 767px) {
+    .grid { grid-template-columns: repeat(var(--cols-m), minmax(0, 1fr)); }
+    .masonry .grid { column-count: var(--cols-m); }
+    .item { height: auto; aspect-ratio: var(--ratio, 4 / 3); }
+    .masonry .item { aspect-ratio: auto; }
+  }
+</style>
+
+<style is:global>
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(20, 17, 24, 0.94);
+    color: #fff;
+    overscroll-behavior: contain;
+  }
+
+  .lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lb-stage {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 64px 72px;
+  }
+
+  .lb-stage img {
+    max-width: calc(100vw - 144px);
+    max-height: calc(100dvh - 128px);
+    object-fit: contain;
+  }
+
+  .lb-stage iframe {
+    width: min(100%, 160vh);
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+
+  .lightbox button {
+    position: absolute;
+    z-index: 1;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 48px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.75;
+  }
+
+  .lightbox button:hover {
+    opacity: 1;
+  }
+
+  .lb-close { top: 16px; right: 24px; }
+  .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+  .lightbox.single .lb-prev,
+  .lightbox.single .lb-next { display: none; }
+
+  @media (max-width: 767px) {
+    .lb-stage { padding: 56px 12px; }
+    .lb-stage img { max-width: calc(100vw - 24px); max-height: calc(100dvh - 112px); }
+  }
+</style>

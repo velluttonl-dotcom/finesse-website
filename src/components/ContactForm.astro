@@ -1,0 +1,150 @@
+---
+// Contact form for a static site. With `site.formEndpoint` set (src/lib/site.ts) it
+// posts there; otherwise it opens the visitor's mail app with the message filled in.
+import { site } from '../lib/site';
+
+interface Field {
+  label: string;
+  type: 'text' | 'email' | 'tel' | 'textarea';
+  required?: boolean;
+  width?: number;
+}
+interface Props {
+  fields: Field[];
+  button?: string;
+  labelColor?: string;
+}
+const { fields, button = 'Send', labelColor = 'inherit' } = Astro.props;
+
+const slug = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+const AUTOCOMPLETE: Record<string, string> = { name: 'given-name', last_name: 'family-name', email: 'email', phone_number: 'tel' };
+---
+<form class="contact-form" data-endpoint={site.formEndpoint} data-email={site.email} style={`--label:${labelColor}`}>
+  {
+    fields.map((field) => {
+      const name = slug(field.label);
+      return (
+        <label class:list={['field', { half: field.width === 50 }]}>
+          <span>{field.label}{field.required && <b aria-hidden="true"> *</b>}</span>
+          {field.type === 'textarea' ? (
+            <textarea name={name} rows="4" required={field.required} data-label={field.label} />
+          ) : (
+            <input type={field.type} name={name} required={field.required} autocomplete={AUTOCOMPLETE[name]} data-label={field.label} />
+          )}
+        </label>
+      );
+    })
+  }
+  <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <button type="submit">{button}</button>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.contact-form').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const { endpoint, email } = form.dataset;
+      const inputs = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-label]')];
+
+      if (endpoint) {
+        status.textContent = 'Sending...';
+        try {
+          const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (!response.ok) throw new Error(String(response.status));
+          form.reset();
+          status.textContent = 'The form was sent successfully.';
+        } catch {
+          status.textContent = `Something went wrong. Please email us at ${email}.`;
+        }
+        return;
+      }
+
+      const sender = inputs
+        .filter((input) => /name/i.test(input.name))
+        .map((input) => input.value.trim())
+        .filter(Boolean)
+        .join(' ');
+      const body = inputs.map((input) => `${input.dataset.label}: ${input.value.trim()}`).join('\n');
+      const subject = `Website enquiry${sender ? ` from ${sender}` : ''}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = `Your email app should open with the message ready to send. If it doesn't, write to us at ${email}.`;
+    });
+  });
+</script>
+
+<style>
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    grid-column: 1 / -1;
+    color: var(--label);
+    font-size: 15px;
+  }
+
+  .field.half {
+    grid-column: auto;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid rgba(3, 2, 2, 0.18);
+    border-radius: 3px;
+    background: #fafcff;
+    color: var(--ink);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+
+  button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 15px 30px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: var(--coral);
+    color: #fff;
+    font: 600 16px/1 var(--font);
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  button:hover {
+    background: #fff;
+    color: var(--coral);
+  }
+
+  .status {
+    grid-column: 1 / -1;
+    min-height: 1.5em;
+    margin: 0;
+    color: var(--label);
+    font-size: 14px;
+  }
+
+  @media (max-width: 767px) {
+    .field.half {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

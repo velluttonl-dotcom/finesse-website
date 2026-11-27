@@ -1,0 +1,168 @@
+---
+// The closing block on every page: contact details on the left, the enquiry form on the right.
+// Buttons that link to "#Email" scroll here.
+import ContactForm from './ContactForm.astro';
+import { asset, site, u } from '../lib/site';
+
+const logo = asset('2021/04/logo-white.svg');
+const fields = [
+  { label: 'Name', type: 'text', required: true, width: 50 },
+  { label: 'Last Name', type: 'text', required: true, width: 50 },
+  { label: 'Email', type: 'email', required: true, width: 50 },
+  { label: 'Phone Number', type: 'tel', width: 50 },
+  { label: 'Message', type: 'textarea' },
+] as const;
+---
+<section class="contact-block" aria-labelledby="contact-block-title">
+  <div class="inner">
+    <div class="details">
+      <img class="logo" src={logo.src} alt={site.name} width={logo.width} height={logo.height} loading="lazy" />
+      <dl>
+        <dt>Call us on</dt>
+        <dd><a href={site.phoneHref}>{site.phone}</a></dd>
+        <dt>Email us</dt>
+        <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      </dl>
+      <a class="legal-link" href={u('/privacy-policy/')}>Privacy Policy</a>
+    </div>
+    <div class="form" id="Email">
+      <h2 id="contact-block-title">Have an idea in mind?</h2>
+      <ContactForm fields={[...fields]} button="Submit" labelColor="#fff" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-block {
+    background: linear-gradient(90deg, var(--night) 50%, var(--coral) 50%);
+    color: #fff;
+  }
+
+  .inner {
+    display: flex;
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+
+  .details,
+  .form {
+    width: 50%;
+    padding: 110px 0;
+  }
+
+  .details {
+    padding-right: 60px;
+  }
+
+  .logo {
+    display: block;
+    width: 170px;
+    height: auto;
+    margin-bottom: 48px;
+  }
+
+  dl {
+    margin: 0 0 40px;
+  }
+
+  dt {
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 15px;
+  }
+
+  dd {
+    margin: 0 0 32px;
+    font-size: 22px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  dd a,
+  .legal-link {
+    color: #fff;
+  }
+
+  dd a:hover,
+  .legal-link:hover {
+    color: var(--coral);
+  }
+
+  .legal-link {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+  }
+
+  .form {
+    position: relative;
+    padding-left: 120px;
+    scroll-margin-top: 100px;
+  }
+
+  /* The short accent bar used beside section headings across the site. */
+  .form::before {
+    content: '';
+    position: absolute;
+    top: 132px;
+    left: -20px;
+    width: 100px;
+    height: 5px;
+    background: #fff;
+  }
+
+  h2 {
+    margin: 0 0 30px;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  @media (max-width: 1024px) {
+    .details,
+    .form {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .details {
+      padding-left: 32px;
+    }
+
+    .form {
+      padding-left: 60px;
+      padding-right: 32px;
+    }
+
+    .form::before {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .contact-block {
+      background: none;
+    }
+
+    .inner {
+      flex-direction: column-reverse;
+    }
+
+    .details,
+    .form {
+      width: 100%;
+      padding: 56px 24px;
+    }
+
+    .details {
+      background: var(--night);
+    }
+
+    .form {
+      background: var(--coral);
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+  }
+</style>

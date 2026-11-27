@@ -1,0 +1,166 @@
+---
+// Horizontal image carousel (swipe/scroll, auto-advancing), or a cross-fading
+// slideshow when `fade` is set.
+import Img from './Img.astro';
+
+interface Item {
+  img: string;
+  caption?: string;
+}
+interface Props {
+  items: Item[];
+  perView?: number;
+  perViewT?: number;
+  perViewM?: number;
+  gap?: string;
+  autoplay?: number;
+  ratio?: string;
+  fade?: boolean;
+  height?: string;
+}
+const { items, perView = 3, perViewT = 2, perViewM = 1, gap = '20px', autoplay = 5000, ratio, fade = false, height = '400px' } = Astro.props;
+const sizes = `(max-width: 767px) ${Math.round(100 / perViewM)}vw, (max-width: 1024px) ${Math.round(100 / perViewT)}vw, ${Math.round(100 / perView)}vw`;
+---
+{
+  fade ? (
+    <div class="fade" data-fade={autoplay} style={`--h:${height}`}>
+      {items.map((item, i) => (
+        <div class:list={['slide', { on: i === 0 }]}>
+          <Img src={item.img} alt="" sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div class="carousel" data-carousel={autoplay} style={`--n:${perView};--n-t:${perViewT};--n-m:${perViewM};--gap:${gap};${ratio ? `--ratio:${ratio}` : ''}`}>
+      <ul class="track" tabindex="0" aria-label="Image carousel">
+        {items.map((item) => (
+          <li class:list={['cell', { cover: !!ratio }]}>
+            <figure>
+              <Img src={item.img} alt={item.caption ?? ''} sizes={sizes} />
+              {item.caption && <figcaption>{item.caption}</figcaption>}
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<script>
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('.track')!;
+    const delay = Number(carousel.dataset.carousel) || 5000;
+    let paused = false;
+    for (const type of ['pointerenter', 'focusin', 'touchstart']) carousel.addEventListener(type, () => (paused = true), { passive: true });
+    for (const type of ['pointerleave', 'focusout']) carousel.addEventListener(type, () => (paused = false));
+    if (calm) return;
+    setInterval(() => {
+      if (paused || track.scrollWidth <= track.clientWidth + 2) return;
+      const cell = track.querySelector<HTMLElement>('.cell');
+      const step = (cell?.offsetWidth ?? track.clientWidth) + parseFloat(getComputedStyle(track).columnGap || '0');
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step, behavior: 'smooth' });
+    }, delay);
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-fade]').forEach((fade) => {
+    const slides = [...fade.querySelectorAll<HTMLElement>('.slide')];
+    if (calm || slides.length < 2) return;
+    let current = 0;
+    setInterval(() => {
+      slides[current].classList.remove('on');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('on');
+    }, Number(fade.dataset.fade) || 5000);
+  });
+</script>
+
+<style>
+  .track {
+    display: flex;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cell {
+    flex: 0 0 calc((100% - var(--gap) * (var(--n) - 1)) / var(--n));
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .cell figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .cell :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 130px;
+    object-fit: contain;
+  }
+
+  .cell.cover :global(img) {
+    max-height: none;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+  }
+
+  figcaption {
+    padding-top: 14px;
+  }
+
+  @media (max-width: 1024px) {
+    .cell { flex-basis: calc((100% - var(--gap) * (var(--n-t) - 1)) / var(--n-t)); }
+  }
+
+  @media (max-width: 767px) {
+    .cell { flex-basis: calc((100% - var(--gap) * (var(--n-m) - 1)) / var(--n-m)); }
+  }
+
+  .fade {
+    position: relative;
+    height: var(--h);
+    max-height: 92vh;
+    overflow: hidden;
+    background: var(--night);
+  }
+
+  @media (max-width: 767px) {
+    .fade {
+      height: min(var(--h), 62vh);
+    }
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.2s;
+  }
+
+  .slide.on {
+    opacity: 1;
+  }
+
+  .slide :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

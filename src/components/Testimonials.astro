@@ -1,0 +1,79 @@
+---
+// Client quotes as speech bubbles.
+interface Slide {
+  content: string;
+  name?: string;
+  title?: string;
+}
+interface Props {
+  slides: Slide[];
+  perView?: number;
+  bubble?: string;
+}
+const { slides, perView = 2, bubble = '#ff4255' } = Astro.props;
+---
+<div class="testimonials" style={`--n:${perView};--bubble:${bubble}`}>
+  {
+    slides.map((slide) => (
+      <figure>
+        <blockquote class="tm-content">{slide.content}</blockquote>
+        <figcaption>
+          {slide.name && <span class="tm-name">{slide.name}</span>}
+          {slide.title && <span class="tm-title">{slide.title}</span>}
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  blockquote {
+    position: relative;
+    margin: 0 0 30px;
+    padding: 30px;
+    background: var(--bubble);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  blockquote::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 30px;
+    border: 12px solid transparent;
+    border-top-color: var(--bubble);
+    border-left-color: var(--bubble);
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 30px;
+  }
+
+  .tm-name {
+    color: #000;
+    font-weight: 600;
+  }
+
+  .tm-title {
+    color: #6b6b6b;
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  @media (max-width: 767px) {
+    .testimonials {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

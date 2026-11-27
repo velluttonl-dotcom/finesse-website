@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/montserrat';
+import '@fontsource/noto-serif/400.css';
+import '@fontsource/noto-serif/400-italic.css';
+import '@fontsource/noto-serif/700-italic.css';
+import '@fontsource/varela';
+import './global.css';
+import Header from '../components/Header.astro';
+import { site, u } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  home?: boolean;
+  /** Text-only page (privacy notices): adds room below the floating header. */
+  plain?: boolean;
+}
+const { title, description = site.tagline, home = false, plain = false } = Astro.props;
+const fullTitle = home ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#FDFAF5" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" class:list={{ plain }}>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>&copy; {new Date().getFullYear()} {site.name}</p>
+      <nav aria-label="Legal">
+        <a href={u('/privacy-policy/')}>Privacy Policy</a>
+        <a href={u('/adatvedelmi-nyilatkozat/')} lang="hu" hreflang="hu">Adatvédelmi nyilatkozat</a>
+      </nav>
+    </footer>
+    <script>
+      // Reveal elements marked with data-anim as they scroll into view.
+      const targets = document.querySelectorAll<HTMLElement>('[data-anim]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        targets.forEach((el) => io.observe(el));
+      } else {
+        targets.forEach((el) => el.classList.add('in'));
+      }
+    </script>
+  </body>
+</html>

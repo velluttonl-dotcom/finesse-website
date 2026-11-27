@@ -1,0 +1,49 @@
+---
+// Headline with a rotating word: "<prefix> Creative | Powerful | Effective <suffix>".
+// prefix/suffix may contain <br>; they are sanitised when the page is generated.
+interface Props {
+  prefix?: string;
+  strings: string[];
+  suffix?: string;
+}
+const { prefix = '', strings, suffix = '' } = Astro.props;
+---
+<p class="ft">
+  {prefix && <span class="ft-p" set:html={prefix} />}
+  <span class="ft-s" data-strings={strings.length > 1 ? JSON.stringify(strings) : undefined}>{strings[0]}</span>
+  {suffix && <span class="ft-p" set:html={suffix} />}
+</p>
+
+<script>
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.ft-s[data-strings]').forEach((el) => {
+    const words: string[] = JSON.parse(el.dataset.strings!);
+    if (calm || words.length < 2) return;
+    let index = 0;
+    setInterval(() => {
+      el.classList.add('out');
+      setTimeout(() => {
+        index = (index + 1) % words.length;
+        el.textContent = words[index];
+        el.classList.remove('out');
+      }, 350);
+    }, 2600);
+  });
+</script>
+
+<style>
+  .ft {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .ft-s {
+    display: inline-block;
+    transition: opacity 0.35s, transform 0.35s;
+  }
+
+  .ft-s:global(.out) {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+</style>
