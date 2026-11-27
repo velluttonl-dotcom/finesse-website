@@ -31,8 +31,9 @@ Pages: `/`, `/photography/`, `/video-production/`, `/social-media-management/`, 
 
 A static site has no server to send email, so the form posts each message to
 [FormSubmit](https://formsubmit.co), which forwards it to the address at the end of `formEndpoint`
-in `src/lib/site.ts`. The first message sent from a new site makes FormSubmit email that address
-an "activate" link; nothing is delivered until it is clicked.
+in `src/lib/site.ts`. FormSubmit emails that address an "activate" link the first time the form
+is used; nothing is delivered until it is clicked. After publishing, send yourself one message
+through the live form to confirm it arrives.
 
 To use another service (Formspree, Web3Forms, Basin, ...) paste its endpoint into `formEndpoint`.
 With `formEndpoint` empty the form opens the visitor's mail app with the message filled in instead.
