@@ -40,6 +40,8 @@ publish() { git --git-dir="$TMP/git" --work-tree=dist "$@"; }
 publish init -q -b gh-pages
 publish add -A
 publish -c user.name="$NAME" -c user.email="$EMAIL" commit -q -m "Deploy $REV"
-publish push -f "$REMOTE" gh-pages
+# The whole built site goes up in one push (over 100 MB), so send it in one buffered request
+# rather than a slow chunked upload that GitHub may time out.
+publish -c http.postBuffer=524288000 push -f "$REMOTE" gh-pages
 
 echo "Published $REV to gh-pages. GitHub Pages updates within a minute or two."
