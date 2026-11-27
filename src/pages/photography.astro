@@ -550,4 +550,27 @@ const bg3 = await bg("2021/04/beauty3.jpg", 1920);
 .e-3f422952{padding:56px 0 32px 0}
 .e-1d4002df > .wc{margin:0}
 }
+
+/* ---------- breakpoints ---------- */
+/* Accent bars reach into the side gutter only as far as a gutter exists. */
+.e-7076bc3c > .wc,.e-3734c2c > .wc{margin-left:calc(-1 * clamp(0px, (100vw - 1140px) / 2, 140px))}
+
+@media (max-width:1024px){
+/* Sections no longer overlap once their columns stack. */
+.e-5d4c43f{margin-bottom:0}
+/* Heading follows the accent bar above it. */
+.e-6dd646bd{text-align:left}
+}
+
+@media (min-width:768px) and (max-width:1024px){
+/* Header photo fills its band instead of leaving an empty strip below it. */
+.e-1126d1e7{background-size:cover;background-position:center}
+.e-1126d1e7 > .sec-in{min-height:min(80vh, 66.7vw)}
+/* Portrait cropped to a landscape band rather than running taller than the screen. */
+.e-5fa55136 img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 22%}
+}
+
+@media (max-width:767px){
+.e-f8787d .hd{font-size:clamp(20px, 5.6vw, 26px)}
+}
 </style>

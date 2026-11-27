@@ -138,6 +138,14 @@ figure {
   max-width: var(--container);
 }
 
+/* On windows only a little wider than the content column, keep a 40px gutter each side
+   instead of letting text run to the edge of the screen. */
+@media (min-width: 1025px) {
+  :where(.sec.boxed:not(.inner)) > .sec-in {
+    max-width: min(var(--container), 100vw - 80px);
+  }
+}
+
 :where(.col) {
   position: relative;
   display: flex;
@@ -194,7 +202,9 @@ figure {
     flex-wrap: wrap;
   }
 
-  /* Spacers that line columns up on wide screens only leave holes once columns stack. */
+  /* Spacers that line columns up on wide screens only leave holes once columns stack.
+     A spacer that gives a photo band its height opts out in its page's breakpoint
+     block (max-height: none), otherwise the photo collapses to a sliver. */
   .sp {
     max-height: 40px;
   }
@@ -203,6 +213,21 @@ figure {
 @media (max-width: 767px) {
   .sec .col {
     width: 100%;
+  }
+}
+
+/* The floating social rail sits in the empty gutter beside the 1140px content column.
+   Narrower screens have no gutter, so it is dropped there; the same links are in the
+   menu and the footer. */
+@media (max-width: 1279px) {
+  .w-icon-list.w-abs {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .w-icon-list.w-abs {
+    left: min(3%, calc((100vw - var(--container)) / 2 - 54px));
   }
 }
 
@@ -469,6 +494,35 @@ main.plain {
 @media (max-width: 767px) {
   main.plain {
     padding: 110px 16px 60px;
+  }
+}
+
+.site-footer .foot-social {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+}
+
+.site-footer .foot-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 767px) {
+  .site-footer {
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .site-footer nav {
+    justify-content: center;
   }
 }
 

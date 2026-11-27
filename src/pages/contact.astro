@@ -367,4 +367,18 @@ const bg1 = await bg("2021/04/image_film.jpg", 1920);
 @media (max-width:767px){
 .e-7b1395dc > .wc{text-align:center}
 }
+
+/* ---------- breakpoints ---------- */
+/* Accent bar reaches into the side gutter only as far as a gutter exists. */
+.e-59487792 > .wc{margin-left:calc(-1 * clamp(0px, (100vw - 1140px) / 2, 140px))}
+
+@media (min-width:768px) and (max-width:1024px){
+.e-10bcf3a3 > .wc{padding-inline:40px}
+}
+
+@media (max-width:767px){
+/* Long words stay inside the screen on small phones. */
+.e-10bcf3a3 .hd{font-size:clamp(26px, 8.6vw, 35px)}
+.e-d726288 .hd{font-size:clamp(16px, 5vw, 20px);overflow-wrap:anywhere}
+}
 </style>

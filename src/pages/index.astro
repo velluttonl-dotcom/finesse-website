@@ -484,14 +484,14 @@ FINESSE</h3>
             </div>
           </section>
           <div class="w w-gallery e-5485720c"><div class="wc">
-            <Gallery items={[{"img": "2021/04/termek_foto_e-commerce.jpg"}, {"img": "2021/04/lookbook_fotozas_4.jpg"}]} cols={2} colsT={2} colsM={1} gap="0px" ratio="1/1" />
+            <Gallery items={[{"img": "2021/04/termek_foto_e-commerce.jpg"}, {"img": "2021/04/lookbook_fotozas_4.jpg"}]} cols={2} colsT={2} colsM={2} gap="0px" ratio="1/1" />
           </div></div>
         </div>
       </div>
       <div class="col e-cf872d0">
         <div class="col-wrap">
           <div class="w w-gallery e-20e94e26"><div class="wc">
-            <Gallery items={[{"img": "2021/06/enteriorphotography8.jpg"}, {"img": "2021/06/enteriorphotography3-scaled.jpg"}]} cols={2} colsT={2} colsM={1} gap="0px" ratio="1/1" />
+            <Gallery items={[{"img": "2021/06/enteriorphotography8.jpg"}, {"img": "2021/06/enteriorphotography3-scaled.jpg"}]} cols={2} colsT={2} colsM={2} gap="0px" ratio="1/1" />
           </div></div>
           <section class="sec e-2ce9c217 gap-no inner">
             <div class="sec-in">
@@ -1125,5 +1125,80 @@ FINESSE</h3>
 .e-f355607 > .wc{padding:0 0 24px 0}
 .e-12866776 > .wc,.e-46709ed9 > .wc{margin-left:0}
 .e-9c80a01 .hd{font-size:30px}
+}
+
+/* ---------- breakpoints ---------- */
+/* Accent bars reach into the side gutter only as far as a gutter exists. */
+.e-7fa7ec8 > .wc,.e-601e8138 > .wc{margin-left:calc(-1 * clamp(0px, (100vw - 1140px) / 2, 140px))}
+
+@media (max-width:1024px){
+.e-563fbefc .sp,.e-5db1d10 .sp{max-height:none}
+.e-21a23a9{margin-top:0;margin-bottom:0;padding:0}
+.e-4b89407{display:none}
+.e-11e25d2 > .wc{text-align:left}
+/* Heading follows the accent bar above it. */
+.e-713ac084{text-align:left}
+}
+
+/* Tablets: same two-column arrangement as the desktop, scaled down. */
+@media (min-width:768px) and (max-width:1024px){
+/* Hero: the film plays in its own frame below the header, the two cards sit in a row under it. */
+.e-2123d169{--frame:max(260px, min(52.7vw, calc(100vh - 340px)));padding-top:calc(100px + var(--frame));background-color:#000;background-image:none !important}
+.e-2123d169 > .sec-bg{top:100px;bottom:auto;height:var(--frame)}
+.e-2123d169 > .sec-in{min-height:0}
+.e-6d9a6c41{margin:0;padding:0}
+.e-6d9a6c41 > .sec-in{flex-direction:row}
+.sec .sec-in > .e-493e02ad,.sec .sec-in > .e-55350e69{width:50%}
+.sec .col.e-493e02ad > .col-wrap,.sec .col.e-55350e69 > .col-wrap{padding:44px 40px}
+/* Photo left with its caption, introduction right. */
+.e-6d0209a9{margin:0;padding:0;background-size:50% auto;background-position:left top}
+.e-6d0209a9 > .sec-in{flex-direction:row;min-height:75vw}
+.sec .sec-in > .e-2a8dc5e3,.sec .sec-in > .e-286f77e3{width:50%}
+.e-4f2c54b1{display:none}
+.sec .col.e-286f77e3 > .col-wrap{padding:60px 40px;align-content:center}
+.e-3a8f06d .hd{font-size:21px}
+/* "At Finesse": text left, portrait filling the right half. */
+.e-21a23a9 > .sec-in{flex-direction:row}
+.sec .sec-in > .e-1aaba27,.sec .sec-in > .e-85f464c{width:50%}
+.sec .col.e-1aaba27 > .col-wrap{padding:56px 40px}
+.e-12866776 > .wc{margin:0 0 24px 0}
+.e-f355607 .hd{font-size:19px}
+.e-f355607 > .wc{padding:0 0 28px 0}
+.e-46709ed9 > .wc{margin:0}
+.e-99ccaf6{position:absolute;inset:0}
+.e-99ccaf6 > .wc,.e-99ccaf6 img{width:100%;height:100%}
+.e-99ccaf6 img{object-fit:cover;object-position:center top}
+/* Plant photo band above the hashtag tiles. */
+.e-563fbefc .sp{height:300px}
+.e-51474859{margin-top:0}
+/* "Our work": four tiles across, as on the desktop. */
+.sec .sec-in > .e-f847424,.sec .sec-in > .e-cf872d0{width:50%}
+.e-9c80a01 .hd{font-size:26px}
+/* "Got a question?" on one line. */
+.e-5dad4634 .hd{font-size:clamp(40px, 5.8vw, 60px)}
+}
+
+/* Windows only a little wider than a tablet: headings scale with their tiles. */
+@media (min-width:1025px) and (max-width:1279px){
+.e-6eed7c96 .hd,.e-2450c0f9 .hd,.e-193898d1 .hd,.e-60edec74 .hd{font-size:clamp(13px, 1.35vw, 18px)}
+.e-63b52284 .hd{font-size:clamp(40px, 4.4vw, 56px)}
+.e-9c80a01 .hd{font-size:clamp(30px, 3.4vw, 44px)}
+/* Enough width for the two service lists to stay side by side. */
+.e-23cd412d > .col-wrap{padding:120px 40px}
+}
+
+/* Phones */
+@media (max-width:767px){
+/* Hero photo first, then the two cards overlapping its lower edge. */
+.e-5a710ee{margin:0}
+.e-5db1d10 .sp{height:min(62vh, 520px)}
+.e-6d0209a9{margin:0;padding:0}
+.e-7565b0d{margin-top:-140px}
+.sec .col.e-286f77e3 > .col-wrap{padding:60px 24px 40px 24px}
+.e-9221514 .hd{font-size:clamp(26px, 8vw, 40px)}
+.e-3a8f06d .hd,.e-f355607 .hd{font-size:clamp(18px, 5.4vw, 23px)}
+.e-99ccaf6 img{width:100%;aspect-ratio:4/5;max-height:80vh;object-fit:cover;object-position:center 15%}
+.e-563fbefc .sp{height:280px}
+.e-9c80a01 .hd{font-size:clamp(22px, 7vw, 30px)}
 }
 </style>

@@ -10,7 +10,7 @@ interface Props {
   sizes?: string;
   loading?: 'lazy' | 'eager';
 }
-const { src, alt = '', class: cls, sizes = '(max-width: 767px) 100vw, 60vw', loading = 'lazy' } = Astro.props;
+const { src, alt = '', class: cls, sizes = '(max-width: 1024px) 100vw, 60vw', loading = 'lazy' } = Astro.props;
 const meta = asset(src);
 const widths = [480, 800, 1200, 1600].filter((w) => w < meta.width).concat(Math.min(meta.width, 2000));
 ---

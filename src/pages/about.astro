@@ -444,4 +444,27 @@ const bg4 = await bg("2021/04/termekfoto_layflat.jpg", 1920);
 .e-703b5002 > .wc{margin:0 0 20px 0}
 .e-b5d3584 > .wc{text-align:left}
 }
+
+/* ---------- breakpoints ---------- */
+/* Accent bars reach into the side gutter only as far as a gutter exists. */
+.e-1bc35566 > .wc,.e-5b33aa31 > .wc,.e-3a135d6d > .wc,.e-41e5aea6 > .wc{margin-left:calc(-1 * clamp(0px, (100vw - 1140px) / 2, 140px))}
+
+@media (max-width:1024px){
+/* Room between the fixed header and the page title, as on the other pages. */
+.e-cf1b8cc{padding-top:140px}
+/* Header photo keeps its height. */
+.e-691b1e36 .sp{max-height:none}
+/* No side accent bar over a centred block; other headings follow their bar. */
+.e-3a135d6d{display:none}
+.e-3747be66{text-align:left}
+}
+
+@media (min-width:768px) and (max-width:1024px){
+/* Full-width photos cropped to a band instead of running taller than the screen. */
+.e-719e1d65 img,.e-507651e9 img{width:100%;aspect-ratio:16/10;object-fit:cover}
+}
+
+@media (max-width:767px){
+.e-cf1b8cc{padding-top:108px}
+}
 </style>

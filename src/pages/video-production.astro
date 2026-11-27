@@ -671,4 +671,26 @@ const bg2 = await bg("2021/04/bemutatkozo_video.jpg", 1920);
 .e-bc3f1bc .dv{padding:20px 0}
 .e-3f24846{margin-top:1%;margin-bottom:1%}
 }
+
+/* ---------- breakpoints ---------- */
+/* Accent bars reach into the side gutter only as far as a gutter exists. */
+.e-0b7db86 > .wc,.e-a24643c > .wc,.e-534891e > .wc,.e-3ce4d9e > .wc,.e-c0028e2 > .wc{margin-left:calc(-1 * clamp(0px, (100vw - 1140px) / 2, 140px))}
+
+@media (max-width:1024px){
+/* Intro text lines up with the heading and accent bar above it. */
+.sec .col.e-163d605 > .col-wrap{padding:0 40px 20px 40px}
+/* Headings follow the accent bars above them. */
+.e-d38195b,.e-fc52380,.e-49d5912{text-align:left}
+}
+
+@media (min-width:768px) and (max-width:1024px){
+/* Page title gets the room to sit on one line. */
+.sec .sec-in > .e-17d76e9{width:78%}
+.sec .sec-in > .e-d000aa9{width:22%}
+.e-5c69cce > .wc{margin:70px 0 36px 0}
+}
+
+@media (max-width:767px){
+.sec .col.e-163d605 > .col-wrap{padding:0 30px 20px 30px}
+}
 </style>

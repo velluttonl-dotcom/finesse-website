@@ -6,6 +6,7 @@ import '@fontsource/noto-serif/700-italic.css';
 import '@fontsource/varela';
 import './global.css';
 import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
 import { site, u } from '../lib/site';
 
 interface Props {
@@ -44,6 +45,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <footer class="site-footer">
       <p>&copy; {new Date().getFullYear()} {site.name}</p>
+      <ul class="foot-social">
+        {
+          site.social.map((item) => (
+            <li><a href={item.href} target="_blank" rel="noopener" aria-label={item.label}><Icon name={item.icon} /></a></li>
+          ))
+        }
+      </ul>
       <nav aria-label="Legal">
         <a href={u('/privacy-policy/')}>Privacy Policy</a>
         <a href={u('/adatvedelmi-nyilatkozat/')} lang="hu" hreflang="hu">Adatvédelmi nyilatkozat</a>

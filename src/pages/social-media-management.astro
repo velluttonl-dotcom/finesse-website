@@ -383,4 +383,15 @@ const bg2 = await bg("2021/04/termek_fotozas.jpg", 1920);
 .e-44974780 > .wc{text-align:center}
 .sec .col.e-54ea1ed > .col-wrap{margin:0 0 0 0;padding:0 0 0 0;--ws:0px}
 }
+
+/* ---------- breakpoints ---------- */
+/* Accent bars reach into the side gutter only as far as a gutter exists. */
+.e-6f4b6024 > .wc,.e-472484a5 > .wc{margin-left:calc(-1 * clamp(0px, (100vw - 1140px) / 2, 140px))}
+
+@media (max-width:1024px){
+/* Header photo keeps a proper height on tablets and phones. */
+.e-1fbc465 .sp{height:min(56vw, 460px);max-height:none}
+/* No side accent bar over a centred block. */
+.e-472484a5{display:none}
+}
 </style>

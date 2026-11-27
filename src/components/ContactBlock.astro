@@ -42,6 +42,8 @@ const fields = [
     display: flex;
     max-width: var(--container);
     margin: 0 auto;
+    /* Keeps 40px clear of the screen edge once the window is narrower than the content column. */
+    padding-inline: clamp(0px, calc(40px - (100vw - var(--container)) / 2), 40px);
   }
 
   .details,
@@ -125,12 +127,11 @@ const fields = [
     }
 
     .details {
-      padding-left: 32px;
+      padding-right: 32px;
     }
 
     .form {
-      padding-left: 60px;
-      padding-right: 32px;
+      padding-left: 48px;
     }
 
     .form::before {
@@ -145,6 +146,7 @@ const fields = [
 
     .inner {
       flex-direction: column-reverse;
+      padding-inline: 0;
     }
 
     .details,
